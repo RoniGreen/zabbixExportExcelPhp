@@ -1,0 +1,56 @@
+header('X-Content-Type-Options: nosniff');
+header('Cross-Origin-Resource-Policy: same-origin');
+
+
+
+
+
+
+
+================================================================
+  if (file_exists($fullPath)) {
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment;filename="' . $filename . '"');
+        header('Cache-Control: max-age=0');
+        
+        readfile($fullPath);
+        unlink($fullPath); // Optional: delete file after download
+        exit;
+    }
+
+
+===============================================================
+<?php
+(new CForm())  // Corrected from CFrom()
+    ->setId('downloadForm')
+    ->setName('downloadForm')
+    ->setAttribute('method', 'post')
+    ->setAttribute('action', 'export.toexcel')
+    ->addItem([
+        new CInput('submit', 'export', 'Export to Excel'),
+        new CVar('action', 'export.toexcel')  // Corrected capitalization of CVar
+    ])
+    ->show();
+
+if (isset($data['page']['file'])) {
+    $file = $data['page']['file'];
+    $filename = $data['page']['filename'] ?? 'export.xlsx';
+    
+    // Additional safety checks
+    if (file_exists($file)) {
+        header('Content-Type: ' . $data['page']['type']);
+        header('Content-Disposition: attachment; filename="' . basename($filename) . '"');
+        header('Content-Length: ' . filesize($file));
+        header('Cache-Control: no-cache, no-store, must-revalidate');
+        header('Pragma: no-cache');
+        header('Expires: 0');
+        
+        readfile($file);
+        exit;
+    } else {
+        // Handle file not found error
+        echo "File not found.";
+        exit;
+    }
+}
+?>

@@ -1,0 +1,14 @@
+{
+    "name": "laduser/export-to-excel",
+    "autoload": {
+        "psr-4": {
+            "Laduser\\ExportToExcel\\": "src/"
+        }
+    },
+    "require": {
+        "phpoffice/phpspreadsheet": "dev-master",
+        "confirm-it-solutions/php-zabbix-api": "^3.2",
+        "guzzle/guzzle": "^3.9@dev"
+    },
+    "minimum-stability": "dev"
+}
